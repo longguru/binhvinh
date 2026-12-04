@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   Calculator,
   Plane,
@@ -13,7 +13,7 @@ import {
   Clock,
   CheckCircle2,
   X,
-} from "lucide-react";
+} from 'lucide-react';
 import {
   AGENT_INFO,
   FAQS,
@@ -23,9 +23,9 @@ import {
   isValidVNPhone,
   money,
   uid,
-} from "@/lib/constants";
-import { ContactStrip } from "./ContactStrip";
-import { FlightCheckForm, FlightReq } from "./FlightCheckForm";
+} from '@/lib/constants';
+import { ContactStrip } from './ContactStrip';
+import { FlightCheckForm, FlightReq } from './FlightCheckForm';
 
 function SectionHead({
   kicker,
@@ -54,20 +54,20 @@ function SectionHead({
 export function LandingPageClient() {
   const [brand, setBrand] = useState(AGENT_INFO.defaultBrand);
   const [brandId, setBrandId] = useState<string | null>(null);
-  const [brandSaved, setBrandSaved] = useState("");
+  const [brandSaved, setBrandSaved] = useState('');
   const [editingBrand, setEditingBrand] = useState(false);
 
   const [totalLeads, setTotalLeads] = useState<number | null>(null);
-  const [apiNote, setApiNote] = useState("");
+  const [apiNote, setApiNote] = useState('');
 
   // BHXH Calculator
   const [income, setIncome] = useState(3);
-  const [support, setSupport] = useState("other");
+  const [support, setSupport] = useState('other');
   const [years, setYears] = useState(20);
-  const [gender, setGender] = useState("nu");
-  const [bhxhName, setBhxhName] = useState("");
-  const [bhxhPhone, setBhxhPhone] = useState("");
-  const [bhxhMsg, setBhxhMsg] = useState("");
+  const [gender, setGender] = useState('nu');
+  const [bhxhName, setBhxhName] = useState('');
+  const [bhxhPhone, setBhxhPhone] = useState('');
+  const [bhxhMsg, setBhxhMsg] = useState('');
   const [bhxhBusy, setBhxhBusy] = useState(false);
 
   // BHYT Calculator
@@ -76,39 +76,39 @@ export function LandingPageClient() {
 
   // Modal báo giá
   const [quoteProduct, setQuoteProduct] = useState<string | null>(null);
-  const [qName, setQName] = useState("");
-  const [qPhone, setQPhone] = useState("");
-  const [qMsg, setQMsg] = useState("");
+  const [qName, setQName] = useState('');
+  const [qPhone, setQPhone] = useState('');
+  const [qMsg, setQMsg] = useState('');
   const [qBusy, setQBusy] = useState(false);
 
   // Vé máy bay & Callback
   const [flightRequests, setFlightRequests] = useState<FlightReq[]>([]);
-  const [cName, setCName] = useState("");
-  const [cPhone, setCPhone] = useState("");
-  const [cMsg, setCMsg] = useState("");
+  const [cName, setCName] = useState('');
+  const [cPhone, setCPhone] = useState('');
+  const [cMsg, setCMsg] = useState('');
   const [cBusy, setCBusy] = useState(false);
 
   const [openFaq, setOpenFaq] = useState(0);
-  const [bannerView, setBannerView] = useState<"wide" | "circle">("wide");
+  const [bannerView, setBannerView] = useState<'wide' | 'circle'>('wide');
 
   const reloadRecords = async () => {
     try {
       let total = 0;
       for (const collection of [
-        "consultations",
-        "quote_requests",
-        "flight_bookings",
-        "callbacks",
+        'consultations',
+        'quote_requests',
+        'flight_bookings',
+        'callbacks',
       ]) {
-        const r = await callApi("records.list", { collection, limit: 100 });
+        const r = await callApi('records.list', { collection, limit: 100 });
         const records = r.data?.records || [];
         total += records.length;
-        if (collection === "flight_bookings") {
+        if (collection === 'flight_bookings') {
           const list = records
             .slice()
             .sort((a: FlightReq, b: FlightReq) =>
-              String(b.created_at || "").localeCompare(
-                String(a.created_at || "")
+              String(b.created_at || '').localeCompare(
+                String(a.created_at || '')
               )
             );
           setFlightRequests(list);
@@ -116,8 +116,8 @@ export function LandingPageClient() {
       }
       setTotalLeads(total);
 
-      const s = await callApi("records.list", {
-        collection: "site_settings",
+      const s = await callApi('records.list', {
+        collection: 'site_settings',
         limit: 1,
       });
       const first = s.data?.records?.[0];
@@ -125,11 +125,9 @@ export function LandingPageClient() {
         setBrandId(first.id);
         setBrand(first.value?.brand || AGENT_INFO.defaultBrand);
       }
-      setApiNote("");
+      setApiNote('');
     } catch {
-      setApiNote(
-        "Chế độ xem ngoại tuyến: form sẽ thử lưu lại khi có kết nối."
-      );
+      setApiNote('Chế độ xem ngoại tuyến: form sẽ thử lưu lại khi có kết nối.');
     }
   };
 
@@ -140,28 +138,28 @@ export function LandingPageClient() {
   const saveBrand = async () => {
     const value = brand.trim();
     if (!value) {
-      setBrandSaved("Nhập tên đại lý để hiển thị trên trang.");
+      setBrandSaved('Nhập tên đại lý để hiển thị trên trang.');
       return;
     }
     try {
       if (brandId) {
-        await callApi("records.replace", {
-          collection: "site_settings",
+        await callApi('records.replace', {
+          collection: 'site_settings',
           id: brandId,
           value: { brand: value },
         });
       } else {
-        const r = await callApi("records.create", {
-          collection: "site_settings",
+        const r = await callApi('records.create', {
+          collection: 'site_settings',
           value: { brand: value },
           idempotency_key: `brand-${uid()}`,
         });
         setBrandId(r.data?.id || null);
       }
-      setBrandSaved("Đã lưu tên đại lý.");
+      setBrandSaved('Đã lưu tên đại lý.');
       setEditingBrand(false);
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Chưa lưu được tên đại lý.";
+      const msg = e instanceof Error ? e.message : 'Chưa lưu được tên đại lý.';
       setBrandSaved(msg);
     }
   };
@@ -173,19 +171,17 @@ export function LandingPageClient() {
     setBusy: (b: boolean) => void
   ) {
     setBusy(true);
-    setMsg("");
+    setMsg('');
     try {
-      await callApi("records.create", {
+      await callApi('records.create', {
         collection,
         value,
         idempotency_key: `${collection}-${uid()}`,
       });
-      setMsg(
-        "Đã gửi. Đại lý sẽ liên hệ lại để xác nhận và báo giá chính xác."
-      );
+      setMsg('Đã gửi. Đại lý sẽ liên hệ lại để xác nhận và báo giá chính xác.');
       await reloadRecords();
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Vui lòng thử lại.";
+      const msg = e instanceof Error ? e.message : 'Vui lòng thử lại.';
       setMsg(`Chưa gửi được: ${msg}`);
     }
     setBusy(false);
@@ -194,7 +190,7 @@ export function LandingPageClient() {
   // Công thức tính BHXH tự nguyện 2026
   const bhxhBase = income * 1000000 * 0.22;
   const supportConfig =
-    support === "poor"
+    support === 'poor'
       ? {
           total: 0.5,
           state: 0.3,
@@ -202,7 +198,7 @@ export function LandingPageClient() {
           stateAmt: bhxhBase * 0.3,
           cityAmt: bhxhBase * 0.2,
         }
-      : support === "near"
+      : support === 'near'
       ? {
           total: 0.4,
           state: 0.25,
@@ -221,7 +217,7 @@ export function LandingPageClient() {
   const bhxhPay = Math.max(0, bhxhBase - supportAmt);
   const pensionRate = Math.min(
     0.75,
-    (gender === "nu" ? 0.45 : 0.4) + Math.max(0, years - 15) * 0.02
+    (gender === 'nu' ? 0.45 : 0.4) + Math.max(0, years - 15) * 0.02
   );
   const pensionEst = income * 1000000 * pensionRate;
 
@@ -236,14 +232,14 @@ export function LandingPageClient() {
   const displayBrand = brand.trim() || AGENT_INFO.defaultBrand;
 
   const navLinks = [
-    { href: "#trang-chu", label: "Trang chủ" },
-    { href: "#bhxh", label: "BHXH Tự Nguyện" },
-    { href: "#bhyt", label: "BHYT" },
-    { href: "#mic", label: "Bảo hiểm MIC" },
-    { href: "#ve-may-bay", label: "Check giá vé" },
-    { href: "#dich-vu-du-lich", label: "Đặt phòng & Tour" },
-    { href: "#tinh-phi", label: "Tính phí" },
-    { href: "#lien-he", label: "Liên hệ" },
+    { href: '#trang-chu', label: 'Trang chủ' },
+    { href: '#bhxh', label: 'BHXH Tự Nguyện' },
+    { href: '#bhyt', label: 'BHYT' },
+    { href: '#mic', label: 'Bảo hiểm MIC' },
+    { href: '#ve-may-bay', label: 'Check giá vé' },
+    { href: '#dich-vu-du-lich', label: 'Đặt phòng & Tour' },
+    { href: '#tinh-phi', label: 'Tính phí' },
+    { href: '#lien-he', label: 'Liên hệ' },
   ];
 
   return (
@@ -298,7 +294,7 @@ export function LandingPageClient() {
               className="lv-btn-ghost px-3 py-2 text-xs"
             >
               <Pencil className="h-3.5 w-3.5" />
-              {editingBrand ? "Đóng" : "Đổi tên đại lý"}
+              {editingBrand ? 'Đóng' : 'Đổi tên đại lý'}
             </button>
           </div>
         </div>
@@ -381,31 +377,31 @@ export function LandingPageClient() {
             <div className="mb-3.5 flex flex-wrap justify-center gap-2">
               <button
                 type="button"
-                onClick={() => setBannerView("wide")}
-                aria-pressed={bannerView === "wide"}
+                onClick={() => setBannerView('wide')}
+                aria-pressed={bannerView === 'wide'}
                 className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
-                  bannerView === "wide"
-                    ? "bg-accent text-ink ring-2 ring-accent"
-                    : "border border-white/40 bg-transparent text-white hover:bg-white/10"
+                  bannerView === 'wide'
+                    ? 'bg-accent text-ink ring-2 ring-accent'
+                    : 'border border-white/40 bg-transparent text-white hover:bg-white/10'
                 }`}
               >
                 Banner ngang
               </button>
               <button
                 type="button"
-                onClick={() => setBannerView("circle")}
-                aria-pressed={bannerView === "circle"}
+                onClick={() => setBannerView('circle')}
+                aria-pressed={bannerView === 'circle'}
                 className={`cursor-pointer rounded-full px-4 py-2 text-xs font-extrabold transition sm:text-sm ${
-                  bannerView === "circle"
-                    ? "bg-accent text-ink ring-2 ring-accent"
-                    : "border border-white/40 bg-transparent text-white hover:bg-white/10"
+                  bannerView === 'circle'
+                    ? 'bg-accent text-ink ring-2 ring-accent'
+                    : 'border border-white/40 bg-transparent text-white hover:bg-white/10'
                 }`}
               >
                 Banner tròn
               </button>
             </div>
 
-            {bannerView === "wide" ? (
+            {bannerView === 'wide' ? (
               <img
                 src="/images/banner-wide.png"
                 alt="Banner ngang Đại lý Bình Vinh"
@@ -422,7 +418,8 @@ export function LandingPageClient() {
             )}
 
             <p className="mt-3 text-center text-xs text-blue-100 sm:text-sm">
-              Bảo hiểm xã hội Việt Nam - Vì cuộc sống tốt đẹp hơn • Điểm hỗ trợ người dân tham gia BHXH tự nguyện và BHYT hộ gia đình
+              Bảo hiểm xã hội Việt Nam - Vì cuộc sống tốt đẹp hơn • Điểm hỗ trợ
+              người dân tham gia BHXH tự nguyện và BHYT hộ gia đình
             </p>
           </div>
         </section>
@@ -451,18 +448,23 @@ export function LandingPageClient() {
                     Vì cuộc sống tốt đẹp hơn
                   </p>
                   <p className="max-w-sm text-sm text-blue-100">
-                    Điểm hỗ trợ người dân tham gia BHXH tự nguyện và BHYT hộ gia đình.
+                    Điểm hỗ trợ người dân tham gia BHXH tự nguyện và BHYT hộ gia
+                    đình.
                   </p>
                 </div>
               </div>
 
               <h1 className="text-3xl font-black leading-tight sm:text-4xl">
-                Đại lý Bình Vinh — Bảo hiểm &amp; Vé máy bay —{" "}
+                Đại lý Bình Vinh — Bảo hiểm &amp; Vé máy bay —{' '}
                 <span className="text-accent">An Tâm Cho Mọi Nhà</span>
               </h1>
 
               <p className="max-w-2xl text-sm leading-relaxed text-blue-100 sm:text-base">
-                BHXH tự nguyện, BHYT hộ gia đình, Vé máy bay trong nước &amp; quốc tế, Đặt phòng khách sạn, Tour du lịch trong &amp; ngoài nước, Dịch vụ du lịch khác. Đóng BHXH tự nguyện để có lương hưu, mua BHYT cho cả nhà, chọn gói MIC phù hợp — và đặt vé máy bay nhanh, rõ giá, rõ điều kiện.
+                BHXH tự nguyện, BHYT hộ gia đình, Vé máy bay trong nước &amp;
+                quốc tế, Đặt phòng khách sạn, Tour du lịch trong &amp; ngoài
+                nước, Dịch vụ du lịch khác. Đóng BHXH tự nguyện để có lương hưu,
+                mua BHYT cho cả nhà, chọn gói MIC phù hợp — và đặt vé máy bay
+                nhanh, rõ giá, rõ điều kiện.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
@@ -478,20 +480,23 @@ export function LandingPageClient() {
 
               <div className="space-y-1.5 pt-2 text-sm">
                 <p className="text-base font-bold">
-                  Hotline/Zalo:{" "}
+                  Hotline/Zalo:{' '}
                   <a
                     href={AGENT_INFO.phoneTel}
                     className="text-accent underline decoration-accent/60 underline-offset-4"
                   >
                     {AGENT_INFO.phoneDisplay}
-                  </a>{" "}
+                  </a>{' '}
                   - Tư vấn miễn phí
                 </p>
                 <p className="text-blue-100">Đ/c: {AGENT_INFO.address}</p>
               </div>
 
               <div className="flex flex-wrap gap-2.5 pt-1">
-                <a href={AGENT_INFO.phoneTel} className="lv-btn-primary py-2 text-xs sm:text-sm">
+                <a
+                  href={AGENT_INFO.phoneTel}
+                  className="lv-btn-primary py-2 text-xs sm:text-sm"
+                >
                   <Phone className="h-4 w-4" />
                   Gọi {AGENT_INFO.phoneDisplay}
                 </a>
@@ -507,7 +512,8 @@ export function LandingPageClient() {
               </div>
 
               <p className="text-xs text-blue-200/80">
-                Mức phí tham khảo theo quy định 2026, liên hệ để được báo giá chính xác.
+                Mức phí tham khảo theo quy định 2026, liên hệ để được báo giá
+                chính xác.
               </p>
             </div>
 
@@ -557,18 +563,18 @@ export function LandingPageClient() {
           {/* KPI STATS */}
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-3 px-4 pb-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { n: "15 năm", l: "có lương hưu", s: "Đủ thời gian đóng BHXH" },
+              { n: '15 năm', l: 'có lương hưu', s: 'Đủ thời gian đóng BHXH' },
               {
-                n: "330K/tháng",
-                l: "BHXH tối thiểu",
-                s: "Thu nhập chọn 1,5 triệu",
+                n: '330K/tháng',
+                l: 'BHXH tối thiểu',
+                s: 'Thu nhập chọn 1,5 triệu',
               },
               {
-                n: "113.850đ/tháng",
-                l: "BHYT người đầu tiên",
-                s: "Từ 1/7/2026 • Hộ gia đình",
+                n: '113.850đ/tháng',
+                l: 'BHYT người đầu tiên',
+                s: 'Từ 1/7/2026 • Hộ gia đình',
               },
-              { n: "100K/năm", l: "MIC 360", s: "Gói toàn diện từ 100K/năm" },
+              { n: '100K/năm', l: 'MIC 360', s: 'Gói toàn diện từ 100K/năm' },
             ].map((x) => (
               <div
                 key={x.l}
@@ -583,10 +589,7 @@ export function LandingPageClient() {
         </section>
 
         {/* BHXH TỰ NGUYỆN */}
-        <section
-          id="bhxh"
-          className="mx-auto max-w-6xl px-4 py-12 sm:py-14"
-        >
+        <section id="bhxh" className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
           <SectionHead
             kicker="BHXH TỰ NGUYỆN"
             title="Đóng hôm nay, có lương hưu ngày mai"
@@ -611,17 +614,20 @@ export function LandingPageClient() {
                   Mức đóng = <b>22% × thu nhập lựa chọn</b> − Nhà nước hỗ trợ
                 </p>
                 <p className="text-xs text-muted">
-                  Hỗ trợ: hộ nghèo 50% (Nhà nước 30% + TP 20%) • hộ cận nghèo 40% (Nhà nước 25% + TP 15%) • đối tượng khác 40% (Nhà nước 20% + TP 20%).
+                  Hỗ trợ: hộ nghèo 50% (Nhà nước 30% + TP 20%) • hộ cận nghèo
+                  40% (Nhà nước 25% + TP 15%) • đối tượng khác 40% (Nhà nước 20%
+                  + TP 20%).
                 </p>
                 <p className="text-xs text-muted">
-                  Đối tượng khác: hỗ trợ = 40% × mức đóng tối thiểu (330.000đ) = 132.000đ/tháng.
+                  Đối tượng khác: hỗ trợ = 40% × mức đóng tối thiểu (330.000đ) =
+                  132.000đ/tháng.
                 </p>
               </div>
             </div>
 
             <div className="lv-card p-5">
               <h3 className="text-lg font-extrabold text-ink">
-                📊 Bảng mức đóng ví dụ{" "}
+                📊 Bảng mức đóng ví dụ{' '}
                 <span className="text-xs font-normal text-muted">
                   (chưa trừ hỗ trợ)
                 </span>
@@ -647,9 +653,7 @@ export function LandingPageClient() {
                         <td className="py-2.5 px-2 font-bold text-primary">
                           {money(Number(m))}
                         </td>
-                        <td className="py-2.5 pl-2">
-                          {money(Number(m) * 12)}
-                        </td>
+                        <td className="py-2.5 pl-2">{money(Number(m) * 12)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -661,7 +665,8 @@ export function LandingPageClient() {
               </h3>
               <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-muted">
                 <li>
-                  <b>Lương hưu:</b> đủ 15 năm — nữ 45% sau 15 năm, nam 40% sau 15 năm, thêm 2% mỗi năm tiếp theo
+                  <b>Lương hưu:</b> đủ 15 năm — nữ 45% sau 15 năm, nam 40% sau
+                  15 năm, thêm 2% mỗi năm tiếp theo
                 </li>
                 <li>Trợ cấp thai sản • Trợ cấp tử tuất</li>
                 <li>BHYT miễn phí khi hưởng lương hưu</li>
@@ -677,7 +682,7 @@ export function LandingPageClient() {
 
               <div className="mt-3">
                 <label className="lv-label text-blue-100">
-                  Thu nhập lựa chọn:{" "}
+                  Thu nhập lựa chọn:{' '}
                   <b className="text-accent">{fmt(income)} triệu/tháng</b>
                 </label>
                 <input
@@ -754,12 +759,12 @@ export function LandingPageClient() {
                   <strong className="text-good">− {money(supportAmt)}</strong>
                 </div>
                 <p className="mt-2 text-xs text-muted">
-                  Trong đó: Nhà nước hỗ trợ{" "}
+                  Trong đó: Nhà nước hỗ trợ{' '}
                   {Math.round(supportConfig.state * 100)}% (
-                  {money(supportConfig.stateAmt)}) + TP hỗ trợ{" "}
+                  {money(supportConfig.stateAmt)}) + TP hỗ trợ{' '}
                   {Math.round(supportConfig.city * 100)}% (
                   {money(supportConfig.cityAmt)}) = {money(supportAmt)}
-                  {support === "other" ? " • 40% × 330.000đ" : ""}.
+                  {support === 'other' ? ' • 40% × 330.000đ' : ''}.
                 </p>
 
                 <div className="mt-3 flex items-center justify-between border-t border-dashed border-line pt-3">
@@ -775,7 +780,9 @@ export function LandingPageClient() {
                 </div>
 
                 <p className="mt-2 text-xs text-muted">
-                  Ước tính sơ bộ theo tỷ lệ {Math.round(pensionRate * 100)}% × thu nhập chọn, sau {years} năm. Mức thực tế theo quy định khi xét duyệt.
+                  Ước tính sơ bộ theo tỷ lệ {Math.round(pensionRate * 100)}% ×
+                  thu nhập chọn, sau {years} năm. Mức thực tế theo quy định khi
+                  xét duyệt.
                 </p>
               </div>
             </div>
@@ -787,13 +794,15 @@ export function LandingPageClient() {
             onSubmit={(e) => {
               e.preventDefault();
               if (!bhxhName.trim() || !isValidVNPhone(bhxhPhone)) {
-                setBhxhMsg("Vui lòng nhập họ tên và SĐT 9–10 số bắt đầu bằng 0.");
+                setBhxhMsg(
+                  'Vui lòng nhập họ tên và SĐT 9–10 số bắt đầu bằng 0.'
+                );
                 return;
               }
               saveLead(
-                "consultations",
+                'consultations',
                 {
-                  type: "BHXH tự nguyện",
+                  type: 'BHXH tự nguyện',
                   name: bhxhName.trim(),
                   phone: bhxhPhone.trim(),
                   income_million: income,
@@ -807,7 +816,8 @@ export function LandingPageClient() {
               📩 Đăng ký tư vấn BHXH tự nguyện
             </h3>
             <p className="mt-1 text-sm text-muted">
-              Để lại thông tin — đại lý tính đúng mức đóng và lộ trình hưu cho riêng bạn.
+              Để lại thông tin — đại lý tính đúng mức đóng và lộ trình hưu cho
+              riêng bạn.
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
@@ -842,7 +852,7 @@ export function LandingPageClient() {
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button type="submit" className="lv-btn-dark" disabled={bhxhBusy}>
-                {bhxhBusy ? "Đang gửi..." : "Gửi đăng ký tư vấn"}
+                {bhxhBusy ? 'Đang gửi...' : 'Gửi đăng ký tư vấn'}
               </button>
               {bhxhMsg && (
                 <span className="text-sm font-medium text-primary">
@@ -887,16 +897,14 @@ export function LandingPageClient() {
                         [2, 79695, 956340],
                         [3, 68310, 819720],
                         [4, 56925, 683100],
-                        ["5+", 45540, 546480],
+                        ['5+', 45540, 546480],
                       ].map(([n, m, y]) => (
                         <tr key={`bhyt-row-${n}`}>
                           <td className="py-2.5 pr-2">Người {n}</td>
                           <td className="py-2.5 px-2 font-bold text-primary">
                             {money(Number(m))}
                           </td>
-                          <td className="py-2.5 pl-2">
-                            {money(Number(y))}
-                          </td>
+                          <td className="py-2.5 pl-2">{money(Number(y))}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -915,7 +923,8 @@ export function LandingPageClient() {
                     Chi trả <b>80–100%</b> chi phí khám chữa bệnh đúng tuyến
                   </li>
                   <li>
-                    Tham gia <b>5 năm liên tục</b>: thêm quyền lợi khi chi phí lớn
+                    Tham gia <b>5 năm liên tục</b>: thêm quyền lợi khi chi phí
+                    lớn
                   </li>
                   <li>Khám chữa bệnh tại cơ sở đăng ký ban đầu</li>
                   <li>Được cấp / gia hạn nhanh qua đại lý</li>
@@ -956,8 +965,8 @@ export function LandingPageClient() {
                         onClick={() => setPeriod(p)}
                         className={`cursor-pointer rounded-full px-4 py-2 text-sm font-extrabold transition ${
                           period === p
-                            ? "bg-primary text-white shadow-sm"
-                            : "border border-line bg-white text-ink hover:bg-surface"
+                            ? 'bg-primary text-white shadow-sm'
+                            : 'border border-line bg-white text-ink hover:bg-surface'
                         }`}
                       >
                         {p} tháng
@@ -980,16 +989,16 @@ export function LandingPageClient() {
                     </strong>
                   </div>
                   <p className="mt-2 text-xs text-muted">
-                    Cho {members} người • Trung bình{" "}
+                    Cho {members} người • Trung bình{' '}
                     {money(bhytMonthly / members)}/người/tháng.
                   </p>
                   <button
                     type="button"
                     className="lv-btn-dark mt-4 w-full"
                     onClick={() => {
-                      setQPhone("");
-                      setQMsg("");
-                      setQuoteProduct("BHYT hộ gia đình");
+                      setQPhone('');
+                      setQMsg('');
+                      setQuoteProduct('BHYT hộ gia đình');
                     }}
                   >
                     Nhận báo giá BHYT →
@@ -1003,10 +1012,7 @@ export function LandingPageClient() {
         </section>
 
         {/* BẢO HIỂM MIC */}
-        <section
-          id="mic"
-          className="mx-auto max-w-6xl px-4 py-12 sm:py-14"
-        >
+        <section id="mic" className="mx-auto max-w-6xl px-4 py-12 sm:py-14">
           <SectionHead
             kicker="BẢO HIỂM MIC — QUÂN ĐỘI"
             title="Chọn gói MIC đúng nhu cầu, đúng ngân sách"
@@ -1034,7 +1040,7 @@ export function LandingPageClient() {
                   type="button"
                   className="lv-btn-dark mt-3 w-full"
                   onClick={() => {
-                    setQMsg("");
+                    setQMsg('');
                     setQuoteProduct(p.name);
                   }}
                 >
@@ -1050,15 +1056,16 @@ export function LandingPageClient() {
                 Chưa biết chọn gói nào?
               </strong>
               <p className="mt-0.5 text-sm text-blue-100">
-                Kể đại lý nghe nhu cầu — nhận 2–3 gói phù hợp nhất, so sánh phí &amp; quyền lợi rõ ràng.
+                Kể đại lý nghe nhu cầu — nhận 2–3 gói phù hợp nhất, so sánh phí
+                &amp; quyền lợi rõ ràng.
               </p>
             </div>
             <button
               type="button"
               className="lv-btn-primary"
               onClick={() => {
-                setQMsg("");
-                setQuoteProduct("Tư vấn chung MIC");
+                setQMsg('');
+                setQuoteProduct('Tư vấn chung MIC');
               }}
             >
               Nhờ đại lý tư vấn
@@ -1123,7 +1130,8 @@ export function LandingPageClient() {
                 Đặt phòng khách sạn
               </h3>
               <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">
-                Gợi ý khách sạn theo điểm đến, ngân sách và số người — rõ giá phòng, giờ nhận/trả phòng và chính sách hủy trước khi đặt.
+                Gợi ý khách sạn theo điểm đến, ngân sách và số người — rõ giá
+                phòng, giờ nhận/trả phòng và chính sách hủy trước khi đặt.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <a href={AGENT_INFO.phoneTel} className="lv-btn-dark">
@@ -1151,7 +1159,9 @@ export function LandingPageClient() {
                 Tour du lịch trong &amp; ngoài nước
               </h3>
               <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">
-                Tour trọn gói và tour tự chọn: lịch trình, vé máy bay, phòng ở và điểm tham quan — báo giá rõ ràng theo từng đoàn, từng ngày khởi hành.
+                Tour trọn gói và tour tự chọn: lịch trình, vé máy bay, phòng ở
+                và điểm tham quan — báo giá rõ ràng theo từng đoàn, từng ngày
+                khởi hành.
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <a href={AGENT_INFO.phoneTel} className="lv-btn-dark">
@@ -1210,7 +1220,8 @@ export function LandingPageClient() {
               </div>
 
               <p className="mt-3 text-xs leading-relaxed text-blue-200">
-                Tổng = BHXH {period} tháng + BHYT {period} tháng, theo lựa chọn ở các máy tính phía trên. Chưa gồm gói MIC.
+                Tổng = BHXH {period} tháng + BHYT {period} tháng, theo lựa chọn
+                ở các máy tính phía trên. Chưa gồm gói MIC.
               </p>
 
               <a href="#bhxh" className="lv-btn-primary mt-4">
@@ -1232,7 +1243,7 @@ export function LandingPageClient() {
                       <span>{f.q}</span>
                       <ChevronDown
                         className={`h-5 w-5 shrink-0 text-primary transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
+                          isOpen ? 'rotate-180' : ''
                         }`}
                       />
                     </button>
@@ -1246,7 +1257,8 @@ export function LandingPageClient() {
               })}
 
               <p className="pt-1 text-xs text-muted">
-                Mức phí tham khảo theo quy định 2026, liên hệ để được báo giá chính xác.
+                Mức phí tham khảo theo quy định 2026, liên hệ để được báo giá
+                chính xác.
               </p>
             </div>
           </div>
@@ -1281,7 +1293,7 @@ export function LandingPageClient() {
             <div className="space-y-3 lg:col-span-7">
               <h2 className="text-xl font-black">{displayBrand}</h2>
               <p className="text-lg font-extrabold">
-                Đại lý Bình Vinh - Hotline/Zalo:{" "}
+                Đại lý Bình Vinh - Hotline/Zalo:{' '}
                 <a
                   href={AGENT_INFO.phoneTel}
                   className="text-accent underline underline-offset-4"
@@ -1292,7 +1304,8 @@ export function LandingPageClient() {
               <p className="text-sm font-semibold text-blue-100">
                 Bảo hiểm xã hội Việt Nam - Vì cuộc sống tốt đẹp hơn
                 <br />
-                Điểm hỗ trợ người dân tham gia BHXH tự nguyện và BHYT hộ gia đình
+                Điểm hỗ trợ người dân tham gia BHXH tự nguyện và BHYT hộ gia
+                đình
               </p>
 
               <div className="flex flex-wrap gap-2.5 pt-1">
@@ -1312,14 +1325,15 @@ export function LandingPageClient() {
               </div>
 
               <p className="text-sm leading-relaxed text-blue-100/90">
-                Đại lý Bình Vinh — BHXH - BHYT - Bảo hiểm MIC - Vé máy bay — Đặt phòng khách sạn - Tour du lịch — An Tâm Cho Mọi Nhà.
+                Đại lý Bình Vinh — BHXH - BHYT - Bảo hiểm MIC - Vé máy bay — Đặt
+                phòng khách sạn - Tour du lịch — An Tâm Cho Mọi Nhà.
               </p>
 
               <ul className="space-y-2 pt-2 text-sm text-blue-50">
                 <li className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-accent" />
                   <span>
-                    <b>SĐT / Zalo:</b>{" "}
+                    <b>SĐT / Zalo:</b>{' '}
                     <a
                       href={AGENT_INFO.phoneTel}
                       className="font-bold text-white underline underline-offset-2"
@@ -1331,7 +1345,7 @@ export function LandingPageClient() {
                 <li className="flex items-center gap-2">
                   <MessageCircle className="h-4 w-4 text-accent" />
                   <span>
-                    <b>Zalo:</b>{" "}
+                    <b>Zalo:</b>{' '}
                     <a
                       href={AGENT_INFO.zaloUrl}
                       target="_blank"
@@ -1371,15 +1385,17 @@ export function LandingPageClient() {
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!cName.trim() || !isValidVNPhone(cPhone)) {
-                  setCMsg("Vui lòng nhập họ tên và SĐT 9–10 số bắt đầu bằng 0.");
+                  setCMsg(
+                    'Vui lòng nhập họ tên và SĐT 9–10 số bắt đầu bằng 0.'
+                  );
                   return;
                 }
                 saveLead(
-                  "callbacks",
+                  'callbacks',
                   {
                     name: cName.trim(),
                     phone: cPhone.trim(),
-                    channel: "footer",
+                    channel: 'footer',
                   },
                   setCMsg,
                   setCBusy
@@ -1390,7 +1406,8 @@ export function LandingPageClient() {
                 📞 Để lại số điện thoại
               </h3>
               <p className="mt-1 text-sm text-muted">
-                Đại lý gọi lại tư vấn miễn phí, không làm phiền. Hoặc gọi/Zalo ngay Hotline/Zalo:{" "}
+                Đại lý gọi lại tư vấn miễn phí, không làm phiền. Hoặc gọi/Zalo
+                ngay Hotline/Zalo:{' '}
                 <a
                   href={AGENT_INFO.phoneTel}
                   className="font-semibold text-primary underline"
@@ -1427,7 +1444,7 @@ export function LandingPageClient() {
                 className="lv-btn-dark mt-4 w-full"
                 disabled={cBusy}
               >
-                {cBusy ? "Đang gửi..." : "Gửi số điện thoại"}
+                {cBusy ? 'Đang gửi...' : 'Gửi số điện thoại'}
               </button>
 
               {cMsg && (
@@ -1440,7 +1457,8 @@ export function LandingPageClient() {
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-5 text-xs text-blue-200">
             <span>
-              © {new Date().getFullYear()} {displayBrand} • Mức phí tham khảo theo quy định 2026.
+              © {new Date().getFullYear()} {displayBrand} • Mức phí tham khảo
+              theo quy định 2026.
             </span>
             <span>Trang chủ • BHXH • BHYT • MIC • Vé máy bay</span>
           </div>
@@ -1505,12 +1523,12 @@ export function LandingPageClient() {
                 onClick={() => {
                   if (!qName.trim() || !isValidVNPhone(qPhone)) {
                     setQMsg(
-                      "Vui lòng nhập họ tên và SĐT 9–10 số bắt đầu bằng 0."
+                      'Vui lòng nhập họ tên và SĐT 9–10 số bắt đầu bằng 0.'
                     );
                     return;
                   }
                   saveLead(
-                    "quote_requests",
+                    'quote_requests',
                     {
                       product: quoteProduct,
                       name: qName.trim(),
@@ -1521,7 +1539,7 @@ export function LandingPageClient() {
                   );
                 }}
               >
-                {qBusy ? "Đang gửi..." : "Gửi yêu cầu báo giá"}
+                {qBusy ? 'Đang gửi...' : 'Gửi yêu cầu báo giá'}
               </button>
               <button
                 type="button"

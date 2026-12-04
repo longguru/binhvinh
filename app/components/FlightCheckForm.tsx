@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import { Phone, MessageCircle, PlaneTakeoff } from "lucide-react";
+import React, { useState } from 'react';
+import { Phone, MessageCircle, PlaneTakeoff } from 'lucide-react';
 import {
   AGENT_INFO,
   CITIES,
@@ -11,7 +11,7 @@ import {
   isValidVNPhone,
   maskPhone,
   uid,
-} from "@/lib/constants";
+} from '@/lib/constants';
 
 export type FlightReq = {
   id: string;
@@ -28,18 +28,18 @@ export function FlightCheckForm({
   requests: FlightReq[];
   onSaved: () => Promise<void>;
 }) {
-  const [fName, setFName] = useState("");
-  const [fPhone, setFPhone] = useState("");
-  const [fFrom, setFFrom] = useState("Hà Nội");
-  const [fTo, setFTo] = useState("TP. Hồ Chí Minh");
-  const [fDep, setFDep] = useState("");
-  const [fRet, setFRet] = useState("");
-  const [trip, setTrip] = useState<"oneway" | "roundtrip">("roundtrip");
+  const [fName, setFName] = useState('');
+  const [fPhone, setFPhone] = useState('');
+  const [fFrom, setFFrom] = useState('Hà Nội');
+  const [fTo, setFTo] = useState('TP. Hồ Chí Minh');
+  const [fDep, setFDep] = useState('');
+  const [fRet, setFRet] = useState('');
+  const [trip, setTrip] = useState<'oneway' | 'roundtrip'>('roundtrip');
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const [infants, setInfants] = useState(0);
-  const [notes, setNotes] = useState("");
-  const [error, setError] = useState("");
+  const [notes, setNotes] = useState('');
+  const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [busy, setBusy] = useState(false);
 
@@ -47,33 +47,33 @@ export function FlightCheckForm({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
+    setError('');
     setSuccess(false);
     const name = fName.trim();
 
     if (!name) {
-      setError("Vui lòng nhập họ tên.");
+      setError('Vui lòng nhập họ tên.');
       return;
     }
     if (!isValidVNPhone(fPhone)) {
-      setError("Vui lòng nhập SĐT / Zalo có 9–10 số, bắt đầu bằng 0.");
+      setError('Vui lòng nhập SĐT / Zalo có 9–10 số, bắt đầu bằng 0.');
       return;
     }
     if (!fDep) {
-      setError("Vui lòng chọn ngày đi.");
+      setError('Vui lòng chọn ngày đi.');
       return;
     }
-    if (trip === "roundtrip" && !fRet) {
-      setError("Vui lòng chọn ngày về, hoặc chọn 1 chiều.");
+    if (trip === 'roundtrip' && !fRet) {
+      setError('Vui lòng chọn ngày về, hoặc chọn 1 chiều.');
       return;
     }
 
     setBusy(true);
     try {
-      await callApi("records.create", {
-        collection: "flight_bookings",
+      await callApi('records.create', {
+        collection: 'flight_bookings',
         value: {
-          type: "Nhờ Bình Vinh check giá hộ",
+          type: 'Nhờ Bình Vinh check giá hộ',
           name,
           phone: fPhone.trim(),
           from: fFrom,
@@ -81,7 +81,7 @@ export function FlightCheckForm({
           route: `${fFrom} → ${fTo}`,
           date: fDep,
           departureDate: fDep,
-          returnDate: trip === "roundtrip" ? fRet : "",
+          returnDate: trip === 'roundtrip' ? fRet : '',
           tripType: trip,
           adults,
           children,
@@ -92,20 +92,20 @@ export function FlightCheckForm({
         idempotency_key: `flight_bookings-${uid()}`,
       });
       setSuccess(true);
-      setFName("");
-      setFPhone("");
-      setFFrom("Hà Nội");
-      setFTo("TP. Hồ Chí Minh");
-      setFDep("");
-      setFRet("");
-      setTrip("roundtrip");
+      setFName('');
+      setFPhone('');
+      setFFrom('Hà Nội');
+      setFTo('TP. Hồ Chí Minh');
+      setFDep('');
+      setFRet('');
+      setTrip('roundtrip');
       setAdults(2);
       setChildren(0);
       setInfants(0);
-      setNotes("");
+      setNotes('');
       await onSaved();
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Vui lòng thử lại.";
+      const msg = err instanceof Error ? err.message : 'Vui lòng thử lại.';
       setError(`Chưa gửi được: ${msg}`);
     }
     setBusy(false);
@@ -191,10 +191,10 @@ export function FlightCheckForm({
                   type="radio"
                   name={`${instanceId}-trip`}
                   className="h-4 w-4 accent-primary"
-                  checked={trip === "oneway"}
+                  checked={trip === 'oneway'}
                   onChange={() => {
-                    setTrip("oneway");
-                    setFRet("");
+                    setTrip('oneway');
+                    setFRet('');
                   }}
                 />
                 1 chiều
@@ -204,8 +204,8 @@ export function FlightCheckForm({
                   type="radio"
                   name={`${instanceId}-trip`}
                   className="h-4 w-4 accent-primary"
-                  checked={trip === "roundtrip"}
-                  onChange={() => setTrip("roundtrip")}
+                  checked={trip === 'roundtrip'}
+                  onChange={() => setTrip('roundtrip')}
                 />
                 Khứ hồi
               </label>
@@ -227,7 +227,7 @@ export function FlightCheckForm({
 
           <div>
             <label className="lv-label" htmlFor={`${instanceId}-ret`}>
-              Ngày về {trip === "oneway" ? "(1 chiều)" : ""}
+              Ngày về {trip === 'oneway' ? '(1 chiều)' : ''}
             </label>
             <input
               id={`${instanceId}-ret`}
@@ -235,7 +235,7 @@ export function FlightCheckForm({
               type="date"
               value={fRet}
               onChange={(e) => setFRet(e.target.value)}
-              disabled={trip === "oneway"}
+              disabled={trip === 'oneway'}
             />
           </div>
 
@@ -311,12 +311,12 @@ export function FlightCheckForm({
         <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-ink">
           <PlaneTakeoff className="h-4 w-4 shrink-0 text-primary" />
           <span>
-            {fFrom} → {fTo} • {trip === "oneway" ? "1 chiều" : "Khứ hồi"} • Đi{" "}
-            {fDep ? formatDateShort(fDep) : "chưa chọn"}
-            {trip === "roundtrip" && fRet
+            {fFrom} → {fTo} • {trip === 'oneway' ? '1 chiều' : 'Khứ hồi'} • Đi{' '}
+            {fDep ? formatDateShort(fDep) : 'chưa chọn'}
+            {trip === 'roundtrip' && fRet
               ? ` • Về ${formatDateShort(fRet)}`
-              : ""}{" "}
-            • <strong>{totalPax} khách</strong> ({adults} người lớn, {children}{" "}
+              : ''}{' '}
+            • <strong>{totalPax} khách</strong> ({adults} người lớn, {children}{' '}
             trẻ em, {infants} em bé)
           </span>
         </div>
@@ -336,7 +336,8 @@ export function FlightCheckForm({
             className="mt-4 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-emerald-950"
           >
             <p className="text-base font-extrabold">
-              Đã nhận yêu cầu! Đại lý Bình Vinh sẽ báo giá và gọi/Zalo lại cho bạn.
+              Đã nhận yêu cầu! Đại lý Bình Vinh sẽ báo giá và gọi/Zalo lại cho
+              bạn.
             </p>
             <div className="mt-3 flex flex-wrap gap-2.5">
               <a
@@ -361,7 +362,7 @@ export function FlightCheckForm({
           className="lv-btn-primary mt-5 w-full py-3.5 text-base"
           disabled={busy}
         >
-          {busy ? "Đang gửi..." : "Gửi yêu cầu - Bình Vinh check giá hộ"}
+          {busy ? 'Đang gửi...' : 'Gửi yêu cầu - Bình Vinh check giá hộ'}
         </button>
       </form>
 
@@ -370,17 +371,15 @@ export function FlightCheckForm({
           Yêu cầu đã gửi
         </h3>
         {requests.length === 0 ? (
-          <p className="lv-card p-4 text-sm text-muted">
-            Chưa có yêu cầu nào.
-          </p>
+          <p className="lv-card p-4 text-sm text-muted">Chưa có yêu cầu nào.</p>
         ) : (
           <div className="grid gap-2.5">
             {requests.map((r) => {
               const v = r.value || {};
-              const from = v.from || "";
-              const to = v.to || "";
-              const route = v.route || (from || to ? `${from} → ${to}` : "—");
-              const date = v.departureDate || v.date || "";
+              const from = v.from || '';
+              const to = v.to || '';
+              const route = v.route || (from || to ? `${from} → ${to}` : '—');
+              const date = v.departureDate || v.date || '';
               const pax =
                 v.totalPassengers ??
                 (v.adults || 0) + (v.children || 0) + (v.infants || 0);
@@ -391,19 +390,19 @@ export function FlightCheckForm({
                 >
                   <div className="min-w-0">
                     <strong className="block break-words text-sm font-extrabold text-ink">
-                      {v.name || "—"}
+                      {v.name || '—'}
                     </strong>
                     <div className="mt-0.5 break-words text-xs text-muted sm:text-sm">
                       {route} • Ngày đi {formatDateShort(date)}
                       {v.returnDate
                         ? ` • Về ${formatDateShort(v.returnDate)}`
-                        : ""}{" "}
+                        : ''}{' '}
                       • {pax} khách
                     </div>
                   </div>
                   <div className="text-right text-xs sm:text-sm">
                     <div className="font-bold text-primary">
-                      {maskPhone(v.phone || "")}
+                      {maskPhone(v.phone || '')}
                     </div>
                     <div className="text-muted">
                       {formatSentAt(r.created_at)}

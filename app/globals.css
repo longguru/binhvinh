@@ -39,6 +39,12 @@
   }
 
   .lv-btn-ghost {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white/35 bg-white/15 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/25;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-white bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/20;
+    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .lv-btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.24);
   }
 }

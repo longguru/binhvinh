@@ -1,5 +1,5 @@
-import { Phone, MessageCircle } from "lucide-react";
-import { AGENT_INFO } from "@/lib/constants";
+import { Phone, MessageCircle } from 'lucide-react';
+import { AGENT_INFO } from '@/lib/constants';
 
 export function ContactStrip() {
   return (
@@ -9,7 +9,8 @@ export function ContactStrip() {
           Cần tư vấn? Gọi/Zalo Bình Vinh: {AGENT_INFO.phoneDisplay}
         </p>
         <p className="text-sm text-blue-100/90">
-          Hotline/Zalo: {AGENT_INFO.phoneDisplay} • Đ/c: {AGENT_INFO.address} • Tư vấn miễn phí — trả lời nhanh trong giờ làm việc.
+          Hotline/Zalo: {AGENT_INFO.phoneDisplay} • Đ/c: {AGENT_INFO.address} •
+          Tư vấn miễn phí — trả lời nhanh trong giờ làm việc.
         </p>
       </div>
 
